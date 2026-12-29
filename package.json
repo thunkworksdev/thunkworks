@@ -13,24 +13,34 @@
     "url": "https://github.com/thunkworksdev/thunkworks/issues"
   },
   "scripts": {
-    "build": "turbo build",
-    "dev": "turbo dev",
-    "lint": "turbo lint",
-    "publish": "turbo run build lint && changeset version && changeset publish",
-    "version": "changeset version",
-    "release": "changeset publish",
-    "format:check": "prettier --check packages/**/**/src --cache",
-    "format:write": "prettier --write packages/**/**/src --cache"
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "check": "turbo run build lint typecheck",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release": "pnpm run check && changeset publish",
+    "format:check": "prettier --check \"{apps,packages}/*/src/**/*.{ts,tsx,css,mdx}\" --cache",
+    "format:write": "prettier --write \"{apps,packages}/*/src/**/*.{ts,tsx,css,mdx}\" --cache"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.27.7",
-    "prettier": "^3.3.3",
-    "tsup": "^8.2.3",
-    "turbo": "^2.0.11",
-    "typescript": "^5.5.4"
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@eslint/js": "^10.0.1",
+    "@next/eslint-plugin-next": "^16.5.3",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-config-turbo": "^2.11.18",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.18",
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.79.0"
   },
-  "packageManager": "pnpm@8.15.6",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.18"
   }
 }

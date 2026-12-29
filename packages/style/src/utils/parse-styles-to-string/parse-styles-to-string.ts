@@ -1,21 +1,21 @@
-import { THUNKWORKS } from '@thunkworks/types';
+import type { StyleInput } from '../../types';
 import { parseCssToString } from '../parse-css-to-string/parse-css-to-string';
 
-const getMediaStyles = ({ selector, media }: THUNKWORKS.StyleInput) => {
+const getMediaStyles = ({ selector, media }: StyleInput) => {
   const items = !Array.isArray(media) ? [] : media;
   return items.map((item) => {
-    return `@media${item.query}{${selector}{${parseCssToString(item.styles)}}}`;
+    return `@media ${item.query}{${selector}{${parseCssToString(item.styles)}}}`;
   });
 };
 
-const getContainerStyles = ({ selector, container }: THUNKWORKS.StyleInput) => {
+const getContainerStyles = ({ selector, container }: StyleInput) => {
   const items = !Array.isArray(container) ? [] : container;
   return items.map((item) => {
     return `@container ${item.query}{${selector}{${parseCssToString(item.styles)}}}`;
   });
 };
 
-export function parseStylesToString(input: THUNKWORKS.StyleInput): string {
+export function parseStylesToString(input: StyleInput): string {
   const { selector, container, media, styles } = input;
 
   const baseStyles = styles ? parseCssToString(styles) : '';

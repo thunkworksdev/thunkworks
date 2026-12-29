@@ -1,6 +1,6 @@
 # Thunkworks
 
-<img src="./apps/thunkworks.dev/public/images/favicon-white-on-black.png" alt="thunkworks logo" width="200"/>
+<img src="./apps/docs/public/images/favicon.ico" alt="thunkworks logo" width="200"/>
 
 # Thunkworks UI
 
@@ -28,4 +28,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for ways to get started.
 
 ## License
 
-[MIT]('./LICENSE')
+[MIT](./LICENSE)

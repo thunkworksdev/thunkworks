@@ -30,10 +30,10 @@ export function DirectionProvider(props: DirectionProviderProps) {
 
   const [_direction, _setDirection] = useState<Direction>(initialDirection);
 
-  const setDirection = (dir: Direction) => {
+  const setDirection = useCallback((dir: Direction) => {
     _setDirection(dir);
     document.documentElement.setAttribute('dir', dir);
-  };
+  }, []);
 
   const toggleDirection = useCallback(() => {
     setDirection(_direction === 'ltr' ? 'rtl' : 'ltr');

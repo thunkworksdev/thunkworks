@@ -2,8 +2,8 @@
 
 ## Tooling
 
-- [PNPM]('https://pnpm.io/') to manage packages and dependencies
-- [Testing Library]('https://testing-library.com/') for testing components and hooks
+- [PNPM](https://pnpm.io/) to manage packages and dependencies
+- [Testing Library](https://testing-library.com/) for testing components and hooks
 
 ## Commit Convention
 

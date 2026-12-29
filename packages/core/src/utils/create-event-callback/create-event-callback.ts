@@ -1,6 +1,6 @@
-import { THUNKWORKS } from '@thunkworks/types';
+import type { Thunkworks } from '@thunkworks/types';
 
-export const createEventCallback: typeof THUNKWORKS.createEventCallback = (
+export const createEventCallback: typeof Thunkworks.createEventCallback = (
   handler,
   callback,
   options = {}

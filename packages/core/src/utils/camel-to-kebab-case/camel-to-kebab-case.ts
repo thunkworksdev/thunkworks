@@ -1,5 +1,5 @@
-import { THUNKWORKS } from '@thunkworks/types';
+import type { Thunkworks } from '@thunkworks/types';
 
-export const camelToKebabCase: typeof THUNKWORKS.camelToKebabCase = (str) => {
+export const camelToKebabCase: typeof Thunkworks.camelToKebabCase = (str) => {
   return str.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 };

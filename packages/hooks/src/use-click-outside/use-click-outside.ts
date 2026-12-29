@@ -11,7 +11,7 @@ const outsideEvents = {
 } as const;
 
 export function useClickOutside<T extends HTMLElement = HTMLElement>(
-  ref: RefObject<T> | Array<RefObject<T>>,
+  ref: RefObject<T | null> | Array<RefObject<T | null>>,
   handler: (event: MouseEvent | TouchEvent | FocusEvent) => void,
   eventType: keyof typeof outsideEvents = outsideEvents.mousedown,
   eventOptions: AddEventListenerOptions = {}

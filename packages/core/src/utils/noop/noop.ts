@@ -1,3 +1,3 @@
-import { THUNKWORKS } from '@thunkworks/types';
+import type { Thunkworks } from '@thunkworks/types';
 
-export const noop: typeof THUNKWORKS.noop = () => {};
+export const noop: typeof Thunkworks.noop = () => {};

@@ -11,7 +11,7 @@ export function useEventListener<
   handler: (
     event: WindowEventMap[KW] | HTMLElementEventMap[KH] | MediaQueryListEventMap[KM] | Event
   ) => void,
-  element?: React.RefObject<T>,
+  element?: React.RefObject<T | null>,
   options?: boolean | AddEventListenerOptions
 ) {
   const savedHandler = useRef(handler);

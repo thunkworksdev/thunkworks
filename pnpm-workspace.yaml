@@ -1,3 +1,44 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# Single source of truth for versions shared by several packages.
+# Reference them from a package.json as "catalog:".
+catalog:
+  "@types/node": ^26.6.12
+  "@types/react": ^19.3.4
+  "@types/react-dom": ^19.3.0
+  # TypeScript 7 (native) provides `tsc`. It has no classic JS API, so tools that
+  # `import 'typescript'` (typescript-eslint, tsup) get the official 6.x package.
+  "@typescript/native": npm:typescript@^7.1.2
+  typescript: npm:@typescript/typescript6@^6.0.2
+  clsx: ^2.1.1
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  tsup: ^9.0.0
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+minimumReleaseAgeExclude:
+  - "@turbo/darwin-64@2.11.18"
+  - "@turbo/darwin-arm64@2.11.18"
+  - "@turbo/linux-64@2.11.18"
+  - "@turbo/linux-arm64@2.11.18"
+  - "@turbo/windows-64@2.11.18"
+  - "@turbo/windows-arm64@2.11.18"
+  - "@typescript-eslint/eslint-plugin@8.79.0"
+  - "@typescript-eslint/parser@8.79.0"
+  - "@typescript-eslint/project-service@8.79.0"
+  - "@typescript-eslint/scope-manager@8.79.0"
+  - "@typescript-eslint/tsconfig-utils@8.79.0"
+  - "@typescript-eslint/type-utils@8.79.0"
+  - "@typescript-eslint/types@8.79.0"
+  - "@typescript-eslint/typescript-estree@8.79.0"
+  - "@typescript-eslint/utils@8.79.0"
+  - "@typescript-eslint/visitor-keys@8.79.0"
+  - eslint-config-turbo@2.11.18
+  - eslint-plugin-turbo@2.11.18
+  - turbo@2.11.18
+  - typescript-eslint@8.79.0

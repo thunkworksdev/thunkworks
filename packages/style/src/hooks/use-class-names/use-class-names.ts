@@ -1,7 +1,9 @@
-import { THUNKWORKS } from '@thunkworks/types';
+import type { UseClassNamesProps, UseClassNamesReturn } from '../../types';
 import { useClassMiddleware } from '../use-class-middleware';
 
-export const useClassNames: typeof THUNKWORKS.useClassNames = (props) => {
+export const useClassNames = <K extends string>(
+  props: UseClassNamesProps<K>
+): UseClassNamesReturn<K> => {
   const { defaultProps, classNames } = props;
 
   const middleware = useClassMiddleware({});

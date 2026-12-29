@@ -1,15 +1,12 @@
-import React from 'react';
+import * as React from 'react';
 import { useLayoutEffect } from '../use-layout-effect';
 
-export function useEffectEvent<T extends Function>(fn?: T): T {
-  const ref = React.useRef<T | null | undefined>(null);
+export function useEffectEvent<T extends (...args: any[]) => any>(fn?: T): T {
+  const ref = React.useRef<T | undefined>(undefined);
 
   useLayoutEffect(() => {
     ref.current = fn;
   }, [fn]);
 
-  // @ts-ignore
-  return React.useCallback<T>((...args: any[]) => {
-    return ref.current!?.(...args);
-  }, []);
+  return React.useCallback((...args: any[]) => ref.current?.(...args), []) as T;
 }

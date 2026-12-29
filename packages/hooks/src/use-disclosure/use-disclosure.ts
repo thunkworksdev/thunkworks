@@ -8,29 +8,19 @@ export type UseDisclosureOptions = Partial<{
 export function useDisclosure(initialState: boolean, options: UseDisclosureOptions = {}) {
   const [state, dispatch] = useState(initialState);
 
-  const open = useCallback(
-    () =>
-      dispatch((isOpen) => {
-        if (!isOpen) {
-          options.onOpen?.();
-          return true;
-        }
-        return isOpen;
-      }),
-    [options.onOpen]
-  );
+  const { onOpen, onClose } = options;
 
-  const close = useCallback(
-    () =>
-      dispatch((isOpen) => {
-        if (isOpen) {
-          options.onClose?.();
-          return false;
-        }
-        return isOpen;
-      }),
-    [options.onClose]
-  );
+  const open = useCallback(() => {
+    if (state) return;
+    dispatch(true);
+    onOpen?.();
+  }, [state, onOpen]);
+
+  const close = useCallback(() => {
+    if (!state) return;
+    dispatch(false);
+    onClose?.();
+  }, [state, onClose]);
 
   const toggle = useCallback(() => (state ? close() : open()), [state, close, open]);
 

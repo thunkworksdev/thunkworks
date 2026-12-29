@@ -8,7 +8,7 @@ type UseMediaQueryOptions = {
 
 const IS_SERVER = typeof window === 'undefined';
 
-export function useMediaQuery(query: string, options: UseMediaQueryOptions): boolean {
+export function useMediaQuery(query: string, options: UseMediaQueryOptions = {}): boolean {
   const { defaultValue = false, initializeWithValue = true } = options;
 
   const handleMatches = (query: string): boolean => {
@@ -31,9 +31,6 @@ export function useMediaQuery(query: string, options: UseMediaQueryOptions): boo
 
     handleChange();
 
-    /**
-     * Use deprecated `addListener` and `removeListener` to support Safari < 14
-     */
     matchMedia.addEventListener('change', handleChange);
     return () => {
       matchMedia.removeEventListener('change', handleChange);

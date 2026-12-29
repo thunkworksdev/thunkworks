@@ -1,6 +1,6 @@
 export * from './camel-to-kebab-case/camel-to-kebab-case';
 export * from './get-computed-style/get-computed-style';
-export * from './get-object-keys/get-object-keys';
+export * from './get-keys/get-keys';
 export * from './get-window/get-window';
 export * from './is-element/is-element';
 export * from './is-html-element/is-html-element';

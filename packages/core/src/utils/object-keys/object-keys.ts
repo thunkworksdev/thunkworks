@@ -1,3 +1,6 @@
-import { THUNKWORKS } from '@thunkworks/types';
+// export const keys = <T extends Record<string, any>(o: T): (keyof T)[] => {
+// };
 
-export const keys: typeof THUNKWORKS.keys = (obj) => Object.keys(obj);
+export function keys<T extends Record<string, any>>(o: T): (keyof T)[] {
+  return Object.keys(o) as (keyof T)[];
+}

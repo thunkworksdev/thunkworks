@@ -1,6 +1,5 @@
 {
   "name": "@thunkworks/core",
-  "main": "src/index.ts",
   "version": "0.1.2",
   "license": "MIT",
   "author": "Andrew Lenhart <andrew@thunkworks.dev>",
@@ -17,23 +16,57 @@
   "publishConfig": {
     "access": "public"
   },
-  "scripts": {
-    "build": "tsup src/index.ts --dts"
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/components.d.ts",
+      "default": "./dist/components.js"
+    },
+    "./factory": {
+      "types": "./dist/factory.d.ts",
+      "default": "./dist/factory.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./utils": {
+      "types": "./dist/utils.d.ts",
+      "default": "./dist/utils.js"
+    }
   },
-  "devDependencies": {
-    "@types/eslint": "^9.6.0",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "typescript": "^5.5.4"
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc"
   },
   "dependencies": {
-    "@thunkworks/hooks": "workspace:*",
-    "@thunkworks/style": "workspace:*",
-    "@thunkworks/types": "workspace:*",
-    "clsx": "^2.1.1",
-    "react": "^18",
-    "react-dom": "^18"
+    "@thunkworks/hooks": "workspace:^",
+    "@thunkworks/types": "workspace:^",
+    "clsx": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "^10.17.0",
+    "react": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
   }
 }

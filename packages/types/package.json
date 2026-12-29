@@ -1,6 +1,5 @@
 {
   "name": "@thunkworks/types",
-  "main": "src/index.ts",
   "version": "0.1.0",
   "license": "MIT",
   "author": "Andrew Lenhart <andrew@thunkworks.dev>",
@@ -14,19 +13,36 @@
   "bugs": {
     "url": "https://github.com/thunkworksdev/thunkworks/issues"
   },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsup src/index.ts --dts"
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "@types/react": "^18 || ^19"
   },
   "devDependencies": {
-    "@types/eslint": "^9.6.0",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "typescript": "^5.5.4"
-  },
-  "dependencies": {
-    "react": "^18",
-    "react-dom": "^18"
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "^10.17.0",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
   }
 }

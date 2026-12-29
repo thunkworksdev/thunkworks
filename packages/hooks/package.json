@@ -1,6 +1,5 @@
 {
   "name": "@thunkworks/hooks",
-  "main": "src/index.ts",
   "version": "0.1.1",
   "license": "MIT",
   "description": "Thunkworks Hooks",
@@ -20,18 +19,36 @@
   "publishConfig": {
     "access": "public"
   },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "scripts": {
-    "build": "tsup src/index.ts --dts"
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19"
   },
   "devDependencies": {
-    "@types/eslint": "^9.6.0",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "typescript": "^5.5.4"
-  },
-  "dependencies": {
-    "react": "^18"
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "^10.17.0",
+    "react": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
   }
 }

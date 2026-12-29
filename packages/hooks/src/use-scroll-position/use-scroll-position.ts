@@ -8,29 +8,27 @@ export function getScrollPosition(): ScrollPosition {
   return typeof window !== 'undefined' ? { x: window.scrollX, y: window.scrollY } : INITIAL;
 }
 
+function scrollTo(options: ScrollToOptions): void {
+  window.scrollTo(options);
+}
+
 export function useScrollPosition() {
   const [state, dispatch] = useState<ScrollPosition>(INITIAL);
 
-  const events = ['scroll', 'resize'];
-
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      events.forEach((event) => {
-        window.addEventListener(event, () => dispatch(getScrollPosition()));
-      });
-    }
+    const update = () => dispatch(getScrollPosition());
+
+    update();
+    window.addEventListener('scroll', update);
+    window.addEventListener('resize', update);
+
     return () => {
-      events.forEach((event) => {
-        window.removeEventListener(event, () => dispatch(getScrollPosition()));
-      });
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
   }, []);
 
-  useEffect(() => {
-    dispatch(getScrollPosition());
-  }, []);
-
-  return [state, scrollTo];
+  return [state, scrollTo] as const;
 }
 
 export type UseScrollPositionReturn = ReturnType<typeof useScrollPosition>;

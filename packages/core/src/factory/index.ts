@@ -1,2 +1,2 @@
-export * from './create-factory/create-factory';
-export * from './create-factory-polymorphic/create-factory-polymorphic';
+export * from './create-polymorphic-factory';
+export * from './create-static-factory';

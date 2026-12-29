@@ -1,10 +1,7 @@
-import { THUNKWORKS } from '@thunkworks/types';
+import type { UseClassMiddlewareProps } from '../../types';
 
-export const useClassMiddleware: typeof THUNKWORKS.useClassMiddleware = (options) => {
-  const { prefixer } = options;
-
-  const inject = <K extends string>(key: K, value: string, index: number) => {};
-
+// `prefix` and `prefixer` are accepted but not applied yet.
+export const useClassMiddleware = (_options: UseClassMiddlewareProps) => {
   const merge = <K extends string>(
     current: Record<K, string>,
     updates?: Partial<Record<K, string>>
@@ -20,5 +17,5 @@ export const useClassMiddleware: typeof THUNKWORKS.useClassMiddleware = (options
     );
   };
 
-  return { merge, inject };
+  return { merge };
 };

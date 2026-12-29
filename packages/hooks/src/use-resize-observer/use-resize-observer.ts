@@ -1,4 +1,5 @@
-import { useState, useRef, useMemo, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import type { RefObject } from 'react';
 
 type Axis = 'x' | 'y';
 
@@ -25,38 +26,34 @@ const INITIAL_RECT: ObserverRect = {
   y: 0,
 };
 
-export function useResizeObserver<T extends HTMLElement = any>(options: ResizeObserverOptions) {
-  const [rect, setRect] = useState(INITIAL_RECT);
-  const frame = useRef(0);
-  const ref = useRef<T>();
-
-  const observer = useMemo(() => {
-    return new ResizeObserver((entries: any) => {
-      const entry = entries[0];
-      if (entry) {
-        cancelAnimationFrame(frame.current);
-        frame.current = requestAnimationFrame(() => {
-          if (ref.current) {
-            setRect(entry.contentRect);
-          }
-        });
-      }
-    });
-  }, []);
+export function useResizeObserver<T extends HTMLElement = any>(options?: ResizeObserverOptions) {
+  const [rect, setRect] = useState<ObserverRect>(INITIAL_RECT);
+  // RefObject<T> is accepted by the `ref` prop in both React 18 and 19 typings.
+  const ref = useRef<T>(null) as RefObject<T>;
+  const box = options?.box;
 
   useEffect(() => {
-    if (ref.current) {
-      observer?.observe(ref.current, options);
-    }
-    return () => {
-      observer?.disconnect();
-      if (frame.current) {
-        cancelAnimationFrame(frame.current);
-      }
-    };
-  }, [ref.current]);
+    const element = ref.current;
+    if (!element) return;
 
-  return [ref, rect];
+    let frame = 0;
+
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setRect(entry.contentRect));
+    });
+
+    observer.observe(element, { box });
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+    // `ref.current` is listed so the observer follows the ref to a new element after a re-render.
+  }, [ref.current, box]);
+
+  return [ref, rect] as const;
 }
 
 export type UseResizeObserverReturnType<T extends HTMLElement = any> = ReturnType<
