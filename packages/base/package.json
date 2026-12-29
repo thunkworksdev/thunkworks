@@ -1,0 +1,55 @@
+{
+  "name": "@thunkworks/base",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Base package for the Thunkworks React component library",
+  "homepage": "https://thunkworks.dev/",
+  "author": {
+    "name": "Andrew Lenhart",
+    "email": "andrew@thunkworks.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thunkworksdev/thunkworks.git",
+    "directory": "packages/base"
+  },
+  "bugs": {
+    "url": "https://github.com/thunkworksdev/thunkworks/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "^10.17.0",
+    "react": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
+  }
+}
