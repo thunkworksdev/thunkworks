@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+  --text: hsl(0 0% 8%);
+  --text-muted: hsl(0 0% 38%);
+  --background: hsl(0 0% 99%);
+  --border: hsl(0 0% 78%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: hsl(0 0% 99%);
+    --text-muted: hsl(0 0% 68%);
+    --background: hsl(0 0% 8%);
+    --border: hsl(0 0% 32%);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--text);
+  background-color: var(--background);
+}
+
+a {
+  color: inherit;
+}

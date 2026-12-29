@@ -1,0 +1,36 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thunkworks | Website",
+  "homepage": "https://thunkworks.dev/",
+  "author": "Andrew Lenhart <andrew@thunkworks.dev>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thunkworksdev/thunkworks.git",
+    "directory": "apps/web"
+  },
+  "bugs": {
+    "url": "https://github.com/thunkworksdev/thunkworks/issues"
+  },
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "pnpm dlx serve out",
+    "lint": "eslint src",
+    "typecheck": "next typegen && tsc"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "^10.17.0",
+    "typescript": "catalog:"
+  }
+}

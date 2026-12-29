@@ -30,9 +30,9 @@ export default defineConfig([
     },
   },
   {
-    files: ['apps/docs/**/*.{ts,tsx}'],
+    files: ['apps/*/**/*.{ts,tsx}'],
     extends: [next.configs['core-web-vitals']],
-    settings: { next: { rootDir: `${import.meta.dirname}/apps/docs` } },
+    settings: { next: { rootDir: `${import.meta.dirname}/apps/*` } },
   },
   prettier,
 ]);

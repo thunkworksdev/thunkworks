@@ -18,6 +18,10 @@
       "cache": false,
       "persistent": true
     },
+    "web#typecheck": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
     "thunkworks.dev#typecheck": {
       "dependsOn": ["build"],
       "outputs": []
